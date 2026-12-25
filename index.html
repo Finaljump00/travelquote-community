@@ -128,6 +128,17 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
 @media(max-width:850px){.finder-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.companion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.finder-filters,.companion-grid{grid-template-columns:1fr}}
 
+
+/* TravelQuote 4.0 - navigazione a schermate interne */
+.app-nav{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.app-nav button{border:0;background:transparent;color:var(--ink,#173c58);font:inherit;font-weight:700;padding:10px 11px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.app-nav button:hover,.app-nav button.active{background:#eaf2f7;color:#123b57}
+.app-nav button:focus-visible,[data-go-screen]:focus-visible{outline:3px solid #6aa6d1;outline-offset:2px}
+[data-app-screen][hidden]{display:none!important}
+body.app-ready main{min-height:65vh}
+@media(max-width:850px){header .nav{gap:10px;align-items:flex-start;flex-wrap:wrap}.app-nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding:4px 0 8px}.app-nav button{font-size:.88rem}.nav>.cta{margin-left:auto}}
+@media(max-width:560px){.app-nav{gap:2px}.app-nav button{padding:9px 10px}.nav>.cta{font-size:.82rem;padding:10px 12px}}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -135,13 +146,20 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
 <header>
   <div class="wrap nav">
     <a class="brand" href="#">✈ Travel<span>Quote</span></a>
-    <nav class="navlinks"><a href="#modalita">Come viaggi</a><a href="#community-account">Accedi</a><a href="#trova-compagni">Trova compagni</a><a href="#gruppi">Gruppi</a><a href="#eventi">Eventi</a><a href="#profilo-viaggiatore">Profilo</a></nav>
-    <a class="cta" href="#preventivo">Organizza un viaggio</a>
+    <nav class="navlinks app-nav" aria-label="Navigazione principale">
+      <button type="button" data-go-screen="home" class="active" aria-current="page">Home</button>
+      <button type="button" data-go-screen="companions">Compagni</button>
+      <button type="button" data-go-screen="groups">Gruppi</button>
+      <button type="button" data-go-screen="events">Eventi</button>
+      <button type="button" data-go-screen="planner">Preventivo</button>
+      <button type="button" data-go-screen="profile">Profilo</button>
+    </nav>
+    <button class="cta" type="button" data-go-screen="planner">Organizza un viaggio</button>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" data-app-screen="home">
   <div class="wrap"><div class="hero-content">
     <div class="eyebrow">Per chi ha voglia di partire</div>
     <h1>La meta la scegli tu.<br>La compagnia la trovi qui.</h1>
@@ -151,7 +169,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div></div>
 </section>
 
-<section class="section modes-section" id="modalita">
+<section class="section modes-section" id="modalita" data-app-screen="home">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Il tuo modo di partire</div><h2>Con chi vuoi vivere la prossima avventura?</h2><p>Non esiste un solo modo di viaggiare. Scegli quello che fa per te: potrai sempre modificare i dettagli del preventivo.</p></div>
     <div class="mode-grid">
@@ -172,7 +190,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div>
 </section>
 
-<section class="section community-section" id="gruppi">
+<section class="section community-section" id="gruppi" data-app-screen="groups">
   <div class="wrap">
     <div class="community-banner">
       <div class="community-copy">
@@ -193,7 +211,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
 
     
 
-<section class="section" id="community-account" style="background:#fff">
+<section class="section" id="community-account" data-app-screen="account" style="background:#fff">
   <div class="wrap">
     <div class="eyebrow">Community online · configurazione</div>
     <h2>Entra nella community TravelQuote</h2>
@@ -226,7 +244,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div>
 </section>
 
-<section class="section finder-section" id="trova-compagni">
+<section class="section finder-section" id="trova-compagni" data-app-screen="companions">
   <div class="section-inner">
     <div class="eyebrow">Community TravelQuote</div>
     <h2>Trova compagni di viaggio</h2>
@@ -243,7 +261,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div>
 </section>
 
-<section class="section profile-section" id="profilo-viaggiatore">
+<section class="section profile-section" id="profilo-viaggiatore" data-app-screen="profile">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Presentati alla community</div><h2>Il tuo profilo viaggiatore</h2><p>Racconta qualcosa di te, i tuoi interessi e il tipo di esperienza che cerchi. Dopo aver effettuato l'accesso, il profilo viene sincronizzato con Supabase.</p></div>
     <div class="profile-layout">
@@ -276,7 +294,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
             <div class="traveler-style" id="cardStyle">Aperto a tutto</div>
           </div>
         </div>
-        <div class="privacy-note light-note"><strong>Privacy della demo:</strong> il profilo non viene caricato su Internet e non è visibile agli altri visitatori. La condivisione richiederà account e database.</div>
+        <div class="privacy-note light-note" id="profilePrivacyNote"><strong>Stato del profilo:</strong> accedi a TravelQuote per sincronizzarlo online. Senza accesso, il salvataggio resta locale su questo dispositivo.</div>
       </aside>
     </div>
   </div>
@@ -317,7 +335,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div>
 </section>
 
-<section class="section events-section" id="eventi">
+<section class="section events-section" id="eventi" data-app-screen="events">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Viaggia per ciò che ami</div><h2>Un evento può diventare il motivo per partire.</h2><p>TravelQuote potrà aiutarti a costruire un viaggio attorno a una passione, coordinando budget, spostamenti e persone interessate.</p></div>
     <div class="event-grid">
@@ -329,7 +347,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div>
 </section>
 
-<section class="section destinations-section" id="destinazioni">
+<section class="section destinations-section" id="destinazioni" data-app-screen="planner">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">La meta che ti chiama</div><h2>Da dove vuoi cominciare?</h2><p>Esplora alcune destinazioni e scegli quella da cui far partire la tua prossima esperienza, da solo o in compagnia.</p></div>
     <div class="destination-search">
@@ -352,7 +370,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div>
 </section>
 
-<section class="section planner" id="preventivo">
+<section class="section planner" id="preventivo" data-app-screen="planner">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Il tuo viaggio, i tuoi numeri</div><h2>Crea il tuo preventivo</h2><p>Inserisci i dati e i costi complessivi del viaggio. Il totale e la quota per persona verranno calcolati automaticamente.</p></div>
     <div class="planner-layout">
@@ -390,7 +408,7 @@ footer{background:#0b2032;color:#d3e0e8;padding:34px 0;font-size:13px}footer .wr
   </div>
 </section>
 
-<section class="section how-section" id="come-funziona">
+<section class="section how-section" id="come-funziona" data-app-screen="home">
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">Dall'idea alla partenza</div><h2>Organizza il viaggio con più chiarezza</h2><p>La prima versione ti aiuta a definire meta e budget. Le funzioni community arriveranno progressivamente.</p></div>
     <div class="steps">
@@ -626,29 +644,8 @@ if(travelerProfileForm){
   const savedProfile = getSavedProfile();
   loadProfileIntoForm(savedProfile);
   updateProfilePreview(savedProfile);
-  travelerProfileForm.addEventListener("submit", event => {
-    event.preventDefault();
-    const profile = {
-      name: document.getElementById("profileName").value.trim(),
-      age: Number(document.getElementById("profileAge").value),
-      city: document.getElementById("profileCity").value.trim(),
-      style: document.getElementById("profileStyle").value,
-      interests: document.getElementById("profileInterests").value.trim(),
-      looking: document.getElementById("profileLooking").value.trim(),
-      bio: document.getElementById("profileBio").value.trim()
-    };
-    if(!profile.name || !Number.isInteger(profile.age) || profile.age < 18 || profile.age > 35){
-      alert("Inserisci un nickname e un'età compresa tra 18 e 35 anni.");
-      return;
-    }
-    try {
-      localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-      updateProfilePreview(profile);
-      alert("Profilo salvato in questo browser.");
-    } catch(e) {
-      alert("Non riesco a salvare il profilo in questo browser.");
-    }
-  });
+  // La gestione del salvataggio è centralizzata nell'integrazione Supabase:
+  // evita due listener che mostravano sempre il messaggio di salvataggio locale.
   document.getElementById("deleteProfile").addEventListener("click", () => {
     if(confirm("Vuoi cancellare il profilo salvato in questo browser?")){
       localStorage.removeItem(PROFILE_STORAGE_KEY);
@@ -774,7 +771,7 @@ renderCompanionResults();
         email,
         password,
         options: {
-          emailRedirectTo: "https://finaljump00.github.io/travelquote/"
+          emailRedirectTo: "https://finaljump00.github.io/travelquote-community/"
         }
       });
       if(error) throw error;
@@ -809,7 +806,11 @@ renderCompanionResults();
     if(!currentUser) return;
     const {data,error}=await client.from("profiles").select("nickname,age,city,bio,interests,travel_style").eq("id",currentUser.id).maybeSingle();
     if(error) { setText("authStatus","Accesso effettuato. Lettura profilo: "+error.message); return; }
-    if(!data) return;
+    if(!data) {
+      setText("profilePrivacyNote","Account collegato. Non hai ancora un profilo salvato online: compila i campi e premi Salva.");
+      return;
+    }
+    setText("profilePrivacyNote","Profilo caricato da Supabase. È sincronizzato online.");
     byId("profileName").value=data.nickname||"";
     byId("profileAge").value=data.age||"";
     byId("profileCity").value=data.city||"";
@@ -820,21 +821,54 @@ renderCompanionResults();
     if(typeof updateProfilePreview==="function") updateProfilePreview(localProfile);
   }
 
-  /* Salvataggio online aggiuntivo al salvataggio locale già presente nella demo. */
+  /* Salvataggio unico: online se autenticato, locale solo in modalità demo. */
   byId("travelerProfileForm")?.addEventListener("submit",async(event)=>{
-    if(!client || !currentUser) return;
     event.preventDefault();
+    const profile = {
+      name: byId("profileName").value.trim(),
+      age: Number(byId("profileAge").value),
+      city: byId("profileCity").value.trim(),
+      style: byId("profileStyle").value,
+      interests: byId("profileInterests").value.trim(),
+      looking: byId("profileLooking").value.trim(),
+      bio: byId("profileBio").value.trim()
+    };
+    if(!profile.name || !Number.isInteger(profile.age) || profile.age<18 || profile.age>35) {
+      alert("Inserisci un nickname e un'età compresa tra 18 e 35 anni.");
+      return;
+    }
+    if(!client || !currentUser) {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(profile));
+        updateProfilePreview(profile);
+        setText("profilePrivacyNote","Profilo salvato solo in questo browser. Collega Supabase ed effettua l'accesso per pubblicarlo online.");
+        alert("Profilo salvato in questo browser. Non è online.");
+      } catch(e) { alert("Salvataggio locale non riuscito: "+e.message); }
+      return;
+    }
     try {
-      const nickname=byId("profileName").value.trim();
-      const age=Number(byId("profileAge").value);
-      if(!nickname || !Number.isInteger(age) || age<18 || age>35) throw new Error("Nickname ed età 18–35 sono obbligatori.");
-      const interests=byId("profileInterests").value.split(",").map(x=>x.trim()).filter(Boolean);
-      const payload={id:currentUser.id,nickname,age,city:byId("profileCity").value.trim()||null,bio:byId("profileBio").value.trim()||null,interests,travel_style:byId("profileStyle").value||null};
+      const interests=profile.interests.split(",").map(x=>x.trim()).filter(Boolean);
+      const payload={
+        id:currentUser.id,
+        nickname:profile.name,
+        age:profile.age,
+        city:profile.city||null,
+        bio:profile.bio||null,
+        interests,
+        travel_style:profile.style||null
+      };
       const {error}=await client.from("profiles").upsert(payload,{onConflict:"id"});
       if(error) throw error;
-      setText("authStatus","Profilo salvato online. È visibile agli utenti autenticati secondo le policy attuali.");
-      alert("Profilo sincronizzato con TravelQuote.");
-    } catch(e) { alert("Non è stato possibile salvare online: "+e.message); }
+      localStorage.setItem(PROFILE_STORAGE_KEY,JSON.stringify(profile));
+      updateProfilePreview(profile);
+      setText("authStatus","Profilo salvato online per "+currentUser.email+".");
+      setText("profilePrivacyNote","Profilo sincronizzato con Supabase. È visibile agli utenti autenticati secondo le policy del progetto.");
+      alert("Profilo sincronizzato online con TravelQuote.");
+      await renderRealCompanions();
+    } catch(e) {
+      setText("authStatus","Accesso effettuato, ma salvataggio online non riuscito: "+e.message);
+      alert("Il profilo NON è stato pubblicato online: "+e.message);
+    }
   });
 
   async function renderRealCompanions(){
@@ -914,6 +948,44 @@ renderCompanionResults();
 
   // Espone una modalità demo chiara quando non si è autenticati.
   window.travelQuoteSupabaseStatus=()=>({connected:!!client,signedIn:!!currentUser});
+})();
+</script>
+
+
+<script>
+// Navigazione interna: una schermata visibile alla volta, senza ricaricare il sito.
+(function(){
+  const screenNames=['home','companions','groups','events','planner','profile','account'];
+  const labels={home:'Home',companions:'Trova compagni',groups:'Viaggi di gruppo',events:'Eventi',planner:'Preventivo',profile:'Il mio profilo',account:'Account'};
+  const sections=[...document.querySelectorAll('[data-app-screen]')];
+  function showScreen(name, opts={}){
+    if(!screenNames.includes(name)) name='home';
+    sections.forEach(el=>{el.hidden=el.dataset.appScreen!==name;});
+    document.querySelectorAll('[data-go-screen]').forEach(btn=>{
+      const active=btn.dataset.goScreen===name;
+      btn.classList.toggle('active',active);
+      if(active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
+    });
+    document.body.classList.add('app-ready');
+    document.title='TravelQuote · '+(labels[name]||'Viaggia insieme');
+    if(opts.hash!==false){history.replaceState(null,'','#'+name);}
+    window.scrollTo({top:0,behavior:opts.behavior||'auto'});
+    document.dispatchEvent(new CustomEvent('travelquote:screenchange',{detail:{screen:name}}));
+  }
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('[data-go-screen]');
+    if(button){e.preventDefault();showScreen(button.dataset.goScreen,{behavior:'smooth'});return;}
+    const link=e.target.closest('a[href^="#"]');
+    if(link){
+      const id=link.getAttribute('href').slice(1);
+      const target=document.getElementById(id);
+      if(target){const screen=target.dataset.appScreen||({'crea-gruppo':'groups'}[id])||'home';e.preventDefault();showScreen(screen,{behavior:'smooth'});setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'start'}),80);}
+    }
+  });
+  const initial=location.hash.slice(1);
+  const byId=document.getElementById(initial);
+  const initialScreen=screenNames.includes(initial)?initial:(byId?.dataset.appScreen||'home');
+  showScreen(initialScreen,{hash:false});
 })();
 </script>
 
